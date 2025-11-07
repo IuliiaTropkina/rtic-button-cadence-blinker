@@ -1,0 +1,20 @@
+RTIC handles data sharing between concurrent tasks using a built-in mutex system.
+Whenever a variable is declared under #[shared], RTIC automatically wraps it in a special 
+type that implements the Mutex trait. 
+
+This means that the variable can only be accessed safely through the .lock() method (we used this one when 
+used shared variables accessed from tasks).
+
+When .lock() is used, RTIC temporarily raises the priority of the task to prevent any other task that shares the same variable 
+from interrupting. This creates a short critical section where the data can be safely read or modified.
+Once the closure inside .lock() finishes, the critical section ends and other tasks can continue. T
+his mechanism is called the Immediate Ceiling Priority Protocol (ICPP) and is part of RTIC’s scheduling system. 
+
+It guarantees that no two tasks can ever access the same shared data at the same time.
+
+In our program, variables like press_count, avg_interval, and avg_press_duration are shared between the button and blink tasks. 
+Each time one of these variables is accessed, it happens inside a .lock() block. RTIC ensures that this access is exclusive and atomic. 
+Because all of this is checked at compile time, data races and undefined behavior are impossible.
+
+Local variables such as button, led_pin, and intervals are used by only one task, so they don’t need any locking. 
+RTIC’s ownership model and the #[local] attribute make sure no other task can reach them.

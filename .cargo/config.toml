@@ -1,0 +1,11 @@
+[target.riscv32imc-unknown-none-elf]
+runner = "espflash flash --monitor"
+rustflags = ["-C", "link-arg=-Tlinkall.x"]
+
+[target.riscv32imac-unknown-none-elf]
+runner = "espflash --format direct-boot --monitor"
+rustflags = ["-C", "link-arg=-Tlinkall.x"]
+
+[target.'cfg(test)']
+target = "x86_64-unknown-linux-gnu"
+

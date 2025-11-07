@@ -1,0 +1,46 @@
+[package]
+name = "pressing_and_blinking"
+version = "0.1.0"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[features]
+default = []
+firmware = ["esp-hal", "esp32c3", "panic-rtt-target", "rtic", "rtic-monotonics", "rtt-target"]
+
+[dependencies]
+esp-hal = { version = "=1.0.0-beta.0", features = ["esp32c3", "unstable"], optional = true }
+esp32c3 = { version = "=0.29.0", optional = true }
+panic-rtt-target = { version = "=0.2.0", optional = true }
+rtic = { version = "=2.2.0", features = ["esp32c3", "riscv-esp32c3-backend"], optional = true }
+rtic-monotonics = { version = "=2.1.0", features = ["esp32c3-systimer"], optional = true  }
+rtt-target = { version = "=0.6.1", optional = true }
+
+
+[[bin]]
+path = "src/rtic_app.rs"
+name = "rtic-app"
+required-features = ["firmware"]
+
+[[bin]]
+path = "src/bare_metal_app.rs"
+name = "bare_metal_app"
+required-features = ["firmware"]
+
+[[example]]
+name = "rtic_spawn"
+path = "examples/rtic_spawn.rs"
+required-features = ["firmware"]
+
+[[example]]
+name = "blinky.rs"
+path = "examples/blinky.rs"
+required-features = ["firmware"]
+
+[[example]]
+name = "rtic_button.rs"
+path = "examples/rtic_button.rs"
+required-features = ["firmware"]
+
+
